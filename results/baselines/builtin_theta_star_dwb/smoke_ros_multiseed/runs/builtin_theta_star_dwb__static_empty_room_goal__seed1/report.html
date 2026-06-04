@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>nav2-playground report</title>
+  <style>
+    body { font-family: sans-serif; margin: 2rem; color: #202124; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 1.5rem; }
+    th, td { border: 1px solid #d0d7de; padding: 0.4rem 0.5rem; text-align: left; }
+    th { background: #f6f8fa; }
+    code { background: #f6f8fa; padding: 0.1rem 0.25rem; }
+    h1, h2 { color: #1f2328; }
+  </style>
+</head>
+<body>
+  <h1>nav2-playground report</h1>
+  <p>Source artifact: <code>metrics.json</code></p>
+  <p>Execution mode: <code>ros</code></p>
+  <p>Total runs: 1</p>
+
+  <h2>Per-plugin aggregates</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Plugin</th>
+        <th>Runs</th>
+        <th>Success rate</th>
+        <th>Mean time (s)</th>
+        <th>Mean distance (m)</th>
+        <th>Mean final error (m)</th>
+        <th>Mean smoothness</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>builtin_theta_star_dwb</code></td><td>1</td><td>1.00 (1/1)</td><td>15.690</td><td>3.920</td><td>0.391</td><td>0.008</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Individual runs</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Plugin</th>
+        <th>Scenario</th>
+        <th>Seed</th>
+        <th>Success</th>
+        <th>Time to goal (s)</th>
+        <th>Distance (m)</th>
+        <th>Final error (m)</th>
+        <th>Smoothness</th>
+        <th>Error code</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>builtin_theta_star_dwb</code></td><td><code>static/empty_room_goal</code></td><td>1</td><td>True</td><td>15.69</td><td>3.92</td><td>0.391</td><td>0.0083</td><td><code></code></td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "artifacts": {
+    "launch_log": "launch.log",
+    "params_file": "nav2_params.generated.yaml",
+    "report_html": "report.html",
+    "report_md": "report.md",
+    "run_md": "run.md",
+    "summary_csv": "summary.csv"
+  },
+  "metrics": {
+    "cmd_vel_smoothness": 0.0094,
+    "distance_traveled_m": 4.417,
+    "final_position_error_m": 0.39,
+    "final_yaw_error_rad": 0.262,
+    "max_cmd_speed_mps": 0.3,
+    "mean_cmd_speed_mps": 0.256,
+    "recovery_count": 0,
+    "time_to_goal_s": 17.543
+  },
+  "outcome": {
+    "error_code": null,
+    "success": true,
+    "timeout": false
+  },
+  "run": {
+    "benchmark_id": "smoke",
+    "execution_mode": "ros",
+    "plugin_id": "builtin_theta_star_dwb",
+    "ros_distro": "jazzy",
+    "scenario_id": "static/empty_room_goal",
+    "seed": 0,
+    "started_at": "2026-05-22T19:28:00.656722+00:00"
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,38 @@
+schema_version: 1
+
+id: pg_straightline_planner
+kind: planner
+status: educational_prototype
+
+ros_package: nav2_pg_straightline_planner
+
+nav2:
+  base_class: nav2_core::GlobalPlanner
+  plugin_class: nav2_pg_straightline_planner::StraightLinePlanner
+  params_overlay: config/default.yaml
+
+paper:
+  title: null
+  url: null
+  venue: null
+  year: null
+
+maintainers:
+  - name: nav2-playground maintainers
+    github: nav2-playground
+
+benchmarks:
+  smoke:
+    - smoke
+  recommended:
+    - planner_basic
+
+assumptions:
+  robot_model: differential_drive
+  map_type: 2d_occupancy_grid
+  sensors:
+    - simulated_laser_scan
+
+limitations:
+  - "Educational baseline; does not avoid obstacles."
+

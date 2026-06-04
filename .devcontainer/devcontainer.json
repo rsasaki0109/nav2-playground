@@ -1,0 +1,22 @@
+{
+  "name": "nav2-playground-jazzy",
+  "build": {
+    "dockerfile": "../docker/Dockerfile.jazzy",
+    "context": ".."
+  },
+  "workspaceFolder": "/ws",
+  "mounts": [
+    "source=${localWorkspaceFolder},target=/ws,type=bind,consistency=cached"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-iot.vscode-ros",
+        "ms-python.python",
+        "charliermarsh.ruff"
+      ]
+    }
+  },
+  "postCreateCommand": "make setup && make build"
+}
+

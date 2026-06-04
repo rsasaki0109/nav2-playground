@@ -1,0 +1,11 @@
+<library path="nav2_pg_my_controller">
+  <class
+    name="nav2_pg_my_controller::MyController"
+    type="nav2_pg_my_controller::MyController"
+    base_class_type="nav2_core::Controller">
+    <description>
+      Minimal Nav2 Controller template. Emits a forward velocity scaled by
+      heading error so the plugin loads and the lifecycle exits cleanly.
+    </description>
+  </class>
+</library>

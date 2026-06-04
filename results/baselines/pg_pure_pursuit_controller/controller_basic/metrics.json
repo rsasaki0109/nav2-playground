@@ -1,0 +1,214 @@
+{
+  "artifacts": {
+    "report_html": "report.html",
+    "report_md": "report.md",
+    "run_md": "run.md",
+    "summary_csv": "summary.csv"
+  },
+  "benchmark": {
+    "execution_mode": "metadata",
+    "id": "controller_basic",
+    "run_count": 6
+  },
+  "runs": [
+    {
+      "artifacts": {
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.522,
+        "distance_traveled_m": 5.0,
+        "final_position_error_m": 0.05,
+        "final_yaw_error_rad": 0.05,
+        "max_cmd_speed_mps": 0.25,
+        "mean_cmd_speed_mps": 0.25,
+        "recovery_count": 0,
+        "time_to_goal_s": 20.0
+      },
+      "outcome": {
+        "error_code": null,
+        "success": true,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "controller_basic",
+        "execution_mode": "metadata",
+        "plugin_id": "pg_pure_pursuit_controller",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/narrow_corridor_goal",
+        "seed": 0,
+        "started_at": "2026-05-22T18:47:41.519714+00:00"
+      },
+      "schema_version": 1
+    },
+    {
+      "artifacts": {
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.539,
+        "distance_traveled_m": 5.0,
+        "final_position_error_m": 0.05,
+        "final_yaw_error_rad": 0.05,
+        "max_cmd_speed_mps": 0.25,
+        "mean_cmd_speed_mps": 0.25,
+        "recovery_count": 0,
+        "time_to_goal_s": 20.0
+      },
+      "outcome": {
+        "error_code": null,
+        "success": true,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "controller_basic",
+        "execution_mode": "metadata",
+        "plugin_id": "pg_pure_pursuit_controller",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/narrow_corridor_goal",
+        "seed": 1,
+        "started_at": "2026-05-22T18:47:41.519891+00:00"
+      },
+      "schema_version": 1
+    },
+    {
+      "artifacts": {
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.545,
+        "distance_traveled_m": 5.0,
+        "final_position_error_m": 0.05,
+        "final_yaw_error_rad": 0.05,
+        "max_cmd_speed_mps": 0.25,
+        "mean_cmd_speed_mps": 0.25,
+        "recovery_count": 0,
+        "time_to_goal_s": 20.0
+      },
+      "outcome": {
+        "error_code": null,
+        "success": true,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "controller_basic",
+        "execution_mode": "metadata",
+        "plugin_id": "pg_pure_pursuit_controller",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/narrow_corridor_goal",
+        "seed": 2,
+        "started_at": "2026-05-22T18:47:41.520038+00:00"
+      },
+      "schema_version": 1
+    },
+    {
+      "artifacts": {
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.499,
+        "distance_traveled_m": 4.0,
+        "final_position_error_m": 0.05,
+        "final_yaw_error_rad": 0.05,
+        "max_cmd_speed_mps": 0.25,
+        "mean_cmd_speed_mps": 0.25,
+        "recovery_count": 0,
+        "time_to_goal_s": 16.0
+      },
+      "outcome": {
+        "error_code": null,
+        "success": true,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "controller_basic",
+        "execution_mode": "metadata",
+        "plugin_id": "pg_pure_pursuit_controller",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/multi_goal_patrol",
+        "seed": 0,
+        "started_at": "2026-05-22T18:47:41.523199+00:00"
+      },
+      "schema_version": 1
+    },
+    {
+      "artifacts": {
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.516,
+        "distance_traveled_m": 4.0,
+        "final_position_error_m": 0.05,
+        "final_yaw_error_rad": 0.05,
+        "max_cmd_speed_mps": 0.25,
+        "mean_cmd_speed_mps": 0.25,
+        "recovery_count": 0,
+        "time_to_goal_s": 16.0
+      },
+      "outcome": {
+        "error_code": null,
+        "success": true,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "controller_basic",
+        "execution_mode": "metadata",
+        "plugin_id": "pg_pure_pursuit_controller",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/multi_goal_patrol",
+        "seed": 1,
+        "started_at": "2026-05-22T18:47:41.523353+00:00"
+      },
+      "schema_version": 1
+    },
+    {
+      "artifacts": {
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.522,
+        "distance_traveled_m": 4.0,
+        "final_position_error_m": 0.05,
+        "final_yaw_error_rad": 0.05,
+        "max_cmd_speed_mps": 0.25,
+        "mean_cmd_speed_mps": 0.25,
+        "recovery_count": 0,
+        "time_to_goal_s": 16.0
+      },
+      "outcome": {
+        "error_code": null,
+        "success": true,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "controller_basic",
+        "execution_mode": "metadata",
+        "plugin_id": "pg_pure_pursuit_controller",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/multi_goal_patrol",
+        "seed": 2,
+        "started_at": "2026-05-22T18:47:41.523496+00:00"
+      },
+      "schema_version": 1
+    }
+  ],
+  "schema_version": 1
+}

@@ -1,0 +1,11 @@
+<library path="nav2_pg_my_planner">
+  <class
+    name="nav2_pg_my_planner::MyPlanner"
+    type="nav2_pg_my_planner::MyPlanner"
+    base_class_type="nav2_core::GlobalPlanner">
+    <description>
+      Minimal Nav2 GlobalPlanner template. Returns a two-point path from
+      start to goal so the plugin loads and the controller runs.
+    </description>
+  </class>
+</library>

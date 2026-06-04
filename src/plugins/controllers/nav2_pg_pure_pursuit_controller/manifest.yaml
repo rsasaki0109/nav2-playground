@@ -1,0 +1,39 @@
+schema_version: 1
+
+id: pg_pure_pursuit_controller
+kind: controller
+status: educational_prototype
+
+ros_package: nav2_pg_pure_pursuit_controller
+
+nav2:
+  base_class: nav2_core::Controller
+  plugin_class: nav2_pg_pure_pursuit_controller::PurePursuitController
+  params_overlay: config/default.yaml
+
+paper:
+  title: null
+  url: null
+  venue: null
+  year: null
+
+maintainers:
+  - name: nav2-playground maintainers
+    github: nav2-playground
+
+benchmarks:
+  smoke:
+    - smoke
+  recommended:
+    - controller_basic
+
+assumptions:
+  robot_model: differential_drive
+  map_type: 2d_occupancy_grid
+  sensors:
+    - simulated_laser_scan
+
+limitations:
+  - "Educational baseline; no collision-aware velocity optimization."
+  - "Assumes the path and robot pose are already in a compatible frame."
+

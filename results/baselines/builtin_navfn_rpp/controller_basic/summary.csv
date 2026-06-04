@@ -1,0 +1,7 @@
+plugin_id,scenario_id,benchmark_id,seed,execution_mode,started_at,success,timeout,error_code,time_to_goal_s,distance_traveled_m,final_position_error_m,final_yaw_error_rad,mean_cmd_speed_mps,max_cmd_speed_mps,cmd_vel_smoothness,recovery_count
+builtin_navfn_rpp,static/narrow_corridor_goal,controller_basic,0,metadata,2026-05-22T18:47:40.888287+00:00,True,False,,16.667,5.0,0.05,0.05,0.3,0.3,0.464,0
+builtin_navfn_rpp,static/narrow_corridor_goal,controller_basic,1,metadata,2026-05-22T18:47:40.888457+00:00,True,False,,16.667,5.0,0.05,0.05,0.3,0.3,0.472,0
+builtin_navfn_rpp,static/narrow_corridor_goal,controller_basic,2,metadata,2026-05-22T18:47:40.888597+00:00,True,False,,16.667,5.0,0.05,0.05,0.3,0.3,0.451,0
+builtin_navfn_rpp,static/multi_goal_patrol,controller_basic,0,metadata,2026-05-22T18:47:40.892185+00:00,True,False,,13.333,4.0,0.05,0.05,0.3,0.3,0.444,0
+builtin_navfn_rpp,static/multi_goal_patrol,controller_basic,1,metadata,2026-05-22T18:47:40.892336+00:00,True,False,,13.333,4.0,0.05,0.05,0.3,0.3,0.452,0
+builtin_navfn_rpp,static/multi_goal_patrol,controller_basic,2,metadata,2026-05-22T18:47:40.892473+00:00,True,False,,13.333,4.0,0.05,0.05,0.3,0.3,0.431,0

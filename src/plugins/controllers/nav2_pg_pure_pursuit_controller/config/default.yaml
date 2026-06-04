@@ -1,0 +1,9 @@
+controller_server:
+  ros__parameters:
+    controller_plugins: ["FollowPath"]
+    FollowPath:
+      plugin: "nav2_pg_pure_pursuit_controller::PurePursuitController"
+      desired_linear_vel: 0.25
+      lookahead_dist: 0.6
+      max_angular_vel: 1.2
+

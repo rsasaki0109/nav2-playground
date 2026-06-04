@@ -1,0 +1,2 @@
+plugin_id,scenario_id,benchmark_id,seed,execution_mode,started_at,success,timeout,error_code,time_to_goal_s,distance_traveled_m,final_position_error_m,final_yaw_error_rad,mean_cmd_speed_mps,max_cmd_speed_mps,cmd_vel_smoothness,recovery_count
+builtin_theta_star_dwb,static/narrow_corridor_goal,smoke_ros_narrow_corridor_goal,0,ros,2026-05-23T07:25:58.421257+00:00,False,False,failed,0.091,5.0,5.0,0.0,54.947,54.947,0.0,0

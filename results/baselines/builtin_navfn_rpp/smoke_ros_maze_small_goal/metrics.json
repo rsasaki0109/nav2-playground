@@ -1,0 +1,45 @@
+{
+  "benchmark": {
+    "execution_mode": "ros",
+    "id": "smoke_ros_maze_small_goal"
+  },
+  "runs": [
+    {
+      "artifacts": {
+        "cmd_vel_csv": "cmd_vel.csv",
+        "launch_log": "launch.log",
+        "params_file": "nav2_params.generated.yaml",
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv",
+        "trajectory_csv": "trajectory.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.001,
+        "distance_traveled_m": 8.416,
+        "final_position_error_m": 0.245,
+        "final_yaw_error_rad": 0.417,
+        "max_cmd_speed_mps": 0.3,
+        "mean_cmd_speed_mps": 0.264,
+        "recovery_count": 0,
+        "time_to_goal_s": 32.215
+      },
+      "outcome": {
+        "error_code": null,
+        "success": true,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "smoke_ros_maze_small_goal",
+        "execution_mode": "ros",
+        "plugin_id": "builtin_navfn_rpp",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/maze_small_goal",
+        "seed": 0,
+        "started_at": "2026-05-23T07:23:17.169366+00:00"
+      },
+      "schema_version": 1
+    }
+  ]
+}

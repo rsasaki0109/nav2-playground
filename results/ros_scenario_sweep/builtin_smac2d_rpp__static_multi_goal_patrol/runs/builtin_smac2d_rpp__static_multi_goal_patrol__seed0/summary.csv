@@ -1,0 +1,2 @@
+plugin_id,scenario_id,benchmark_id,seed,execution_mode,started_at,success,timeout,error_code,time_to_goal_s,distance_traveled_m,final_position_error_m,final_yaw_error_rad,mean_cmd_speed_mps,max_cmd_speed_mps,cmd_vel_smoothness,recovery_count
+builtin_smac2d_rpp,static/multi_goal_patrol,smoke_ros_multi_goal_patrol,0,ros,2026-05-23T07:27:06.460284+00:00,True,False,,21.832,4.583,0.208,0.712,0.211,0.3,0.0052,0

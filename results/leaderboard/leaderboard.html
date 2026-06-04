@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>nav2-playground leaderboard</title>
+  <style>
+    body { font-family: sans-serif; margin: 2rem; color: #202124; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 1.5rem; }
+    th, td { border: 1px solid #d0d7de; padding: 0.4rem 0.5rem; text-align: left; }
+    th { background: #f6f8fa; }
+    code { background: #f6f8fa; padding: 0.1rem 0.25rem; }
+    h1, h2 { color: #1f2328; }
+    .note { color: #57606a; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>nav2-playground leaderboard</h1>
+  <p>Source: <code>results/baselines</code>
+    &mdash; 102 runs across 6 plugins and 4 scenarios.</p>
+  <p class="note">Metric vector view. The project does not assign a single scalar score.
+    Plugins are ordered by success rate, then mean time-to-goal.</p>
+
+  <h2>Per-plugin aggregates</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Plugin</th>
+        <th>Runs</th>
+        <th>Success rate</th>
+        <th>Mean time (s)</th>
+        <th>Mean distance (m)</th>
+        <th>Mean final error (m)</th>
+        <th>Mean smoothness</th>
+      </tr>
+    </thead>
+    <tbody><tr><td><code>builtin_smac2d_mppi</code></td><td>10</td><td>1.00 (10/10)</td><td>12.499</td><td>4.516</td><td>0.183</td><td>0.2310</td></tr><tr><td><code>builtin_navfn_rpp</code></td><td>29</td><td>0.97 (28/29)</td><td>15.187</td><td>4.126</td><td>0.099</td><td>0.3340</td></tr><tr><td><code>builtin_smac2d_rpp</code></td><td>22</td><td>0.95 (21/22)</td><td>14.135</td><td>3.747</td><td>0.309</td><td>0.3060</td></tr><tr><td><code>builtin_theta_star_dwb</code></td><td>22</td><td>0.91 (20/22)</td><td>12.414</td><td>3.925</td><td>0.548</td><td>0.3030</td></tr><tr><td><code>pg_pure_pursuit_controller</code></td><td>8</td><td>0.88 (7/8)</td><td>17.329</td><td>4.320</td><td>0.430</td><td>0.4500</td></tr><tr><td><code>pg_straightline_planner</code></td><td>11</td><td>0.73 (8/11)</td><td>11.523</td><td>3.210</td><td>1.327</td><td>0.2710</td></tr></tbody>
+  </table>
+
+  <h2>Per-scenario success rate</h2>
+  <table>
+    <thead><tr><th>Plugin \ Scenario</th><th>static/empty_room_goal</th><th>static/maze_small_goal</th><th>static/multi_goal_patrol</th><th>static/narrow_corridor_goal</th></tr></thead>
+    <tbody><tr><td><code>builtin_smac2d_mppi</code></td><td>1.00 (4/4)</td><td>&mdash;</td><td>1.00 (3/3)</td><td>1.00 (3/3)</td></tr><tr><td><code>builtin_navfn_rpp</code></td><td>1.00 (11/11)</td><td>1.00 (7/7)</td><td>1.00 (4/4)</td><td>0.86 (6/7)</td></tr><tr><td><code>builtin_smac2d_rpp</code></td><td>1.00 (10/10)</td><td>1.00 (7/7)</td><td>1.00 (1/1)</td><td>0.75 (3/4)</td></tr><tr><td><code>builtin_theta_star_dwb</code></td><td>1.00 (10/10)</td><td>0.86 (6/7)</td><td>1.00 (1/1)</td><td>0.75 (3/4)</td></tr><tr><td><code>pg_pure_pursuit_controller</code></td><td>0.50 (1/2)</td><td>&mdash;</td><td>1.00 (3/3)</td><td>1.00 (3/3)</td></tr><tr><td><code>pg_straightline_planner</code></td><td>1.00 (8/8)</td><td>0.00 (0/3)</td><td>&mdash;</td><td>&mdash;</td></tr></tbody>
+  </table>
+
+  <h2>Per-scenario mean time-to-goal (seconds)</h2>
+  <table>
+    <thead><tr><th>Plugin \ Scenario</th><th>static/empty_room_goal</th><th>static/maze_small_goal</th><th>static/multi_goal_patrol</th><th>static/narrow_corridor_goal</th></tr></thead>
+    <tbody><tr><td><code>builtin_smac2d_mppi</code></td><td>11.962</td><td>&mdash;</td><td>11.429</td><td>14.286</td></tr><tr><td><code>builtin_navfn_rpp</code></td><td>10.189</td><td>17.380</td><td>15.090</td><td>20.906</td></tr><tr><td><code>builtin_smac2d_rpp</code></td><td>8.943</td><td>17.594</td><td>21.832</td><td>19.138</td></tr><tr><td><code>builtin_theta_star_dwb</code></td><td>10.969</td><td>12.790</td><td>23.808</td><td>12.523</td></tr><tr><td><code>pg_pure_pursuit_controller</code></td><td>15.317</td><td>&mdash;</td><td>16.000</td><td>20.000</td></tr><tr><td><code>pg_straightline_planner</code></td><td>10.254</td><td>14.907</td><td>&mdash;</td><td>&mdash;</td></tr></tbody>
+  </table>
+
+  <h2>Per-scenario mean final position error (meters)</h2>
+  <table>
+    <thead><tr><th>Plugin \ Scenario</th><th>static/empty_room_goal</th><th>static/maze_small_goal</th><th>static/multi_goal_patrol</th><th>static/narrow_corridor_goal</th></tr></thead>
+    <tbody><tr><td><code>builtin_smac2d_mppi</code></td><td>0.382</td><td>&mdash;</td><td>0.050</td><td>0.050</td></tr><tr><td><code>builtin_navfn_rpp</code></td><td>0.119</td><td>0.078</td><td>0.098</td><td>0.090</td></tr><tr><td><code>builtin_smac2d_rpp</code></td><td>0.164</td><td>0.054</td><td>0.208</td><td>1.144</td></tr><tr><td><code>builtin_theta_star_dwb</code></td><td>0.186</td><td>0.682</td><td>0.281</td><td>1.288</td></tr><tr><td><code>pg_pure_pursuit_controller</code></td><td>1.572</td><td>&mdash;</td><td>0.050</td><td>0.050</td></tr><tr><td><code>pg_straightline_planner</code></td><td>0.147</td><td>4.472</td><td>&mdash;</td><td>&mdash;</td></tr></tbody>
+  </table>
+
+  <h2>Sources</h2>
+  <ul><li><code>results/baselines/builtin_navfn_rpp/controller_basic/metrics.json</code></li><li><code>results/baselines/builtin_navfn_rpp/planner_basic/metrics.json</code></li><li><code>results/baselines/builtin_navfn_rpp/smoke/metrics.json</code></li><li><code>results/baselines/builtin_navfn_rpp/smoke_ros/metrics.json</code></li><li><code>results/baselines/builtin_navfn_rpp/smoke_ros_maze_small_goal/metrics.json</code></li><li><code>results/baselines/builtin_navfn_rpp/smoke_ros_multi_goal_patrol/metrics.json</code></li><li><code>results/baselines/builtin_navfn_rpp/smoke_ros_multiseed/metrics.json</code></li><li><code>results/baselines/builtin_navfn_rpp/smoke_ros_narrow_corridor_goal/metrics.json</code></li><li><code>results/baselines/builtin_navfn_rpp/static_basic/metrics.json</code></li><li><code>results/baselines/builtin_smac2d_mppi/controller_basic/metrics.json</code></li><li><code>results/baselines/builtin_smac2d_mppi/smoke_ros/metrics.json</code></li><li><code>results/baselines/builtin_smac2d_mppi/smoke_ros_multiseed/metrics.json</code></li><li><code>results/baselines/builtin_smac2d_rpp/planner_basic/metrics.json</code></li><li><code>results/baselines/builtin_smac2d_rpp/smoke_ros/metrics.json</code></li><li><code>results/baselines/builtin_smac2d_rpp/smoke_ros_maze_small_goal/metrics.json</code></li><li><code>results/baselines/builtin_smac2d_rpp/smoke_ros_multi_goal_patrol/metrics.json</code></li><li><code>results/baselines/builtin_smac2d_rpp/smoke_ros_multiseed/metrics.json</code></li><li><code>results/baselines/builtin_smac2d_rpp/smoke_ros_narrow_corridor_goal/metrics.json</code></li><li><code>results/baselines/builtin_smac2d_rpp/static_basic/metrics.json</code></li><li><code>results/baselines/builtin_theta_star_dwb/planner_basic/metrics.json</code></li><li><code>results/baselines/builtin_theta_star_dwb/smoke_ros/metrics.json</code></li><li><code>results/baselines/builtin_theta_star_dwb/smoke_ros_maze_small_goal/metrics.json</code></li><li><code>results/baselines/builtin_theta_star_dwb/smoke_ros_multi_goal_patrol/metrics.json</code></li><li><code>results/baselines/builtin_theta_star_dwb/smoke_ros_multiseed/metrics.json</code></li><li><code>results/baselines/builtin_theta_star_dwb/smoke_ros_narrow_corridor_goal/metrics.json</code></li><li><code>results/baselines/builtin_theta_star_dwb/static_basic/metrics.json</code></li><li><code>results/baselines/pg_pure_pursuit_controller/controller_basic/metrics.json</code></li><li><code>results/baselines/pg_pure_pursuit_controller/smoke/metrics.json</code></li><li><code>results/baselines/pg_pure_pursuit_controller/smoke_ros/metrics.json</code></li><li><code>results/baselines/pg_straightline_planner/planner_basic/metrics.json</code></li><li><code>results/baselines/pg_straightline_planner/smoke/metrics.json</code></li><li><code>results/baselines/pg_straightline_planner/smoke_ros/metrics.json</code></li><li><code>results/baselines/pg_straightline_planner/smoke_ros_multiseed/metrics.json</code></li></ul>
+</body>
+</html>

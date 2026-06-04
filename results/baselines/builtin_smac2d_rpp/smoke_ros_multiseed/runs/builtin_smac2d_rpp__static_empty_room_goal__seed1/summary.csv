@@ -1,0 +1,2 @@
+plugin_id,scenario_id,benchmark_id,seed,execution_mode,started_at,success,timeout,error_code,time_to_goal_s,distance_traveled_m,final_position_error_m,final_yaw_error_rad,mean_cmd_speed_mps,max_cmd_speed_mps,cmd_vel_smoothness,recovery_count
+builtin_smac2d_rpp,static/empty_room_goal,smoke_ros_multiseed,1,ros,2026-05-23T07:06:23.679269+00:00,True,False,,10.066,2.615,0.337,0.057,0.265,0.3,0.0024,0

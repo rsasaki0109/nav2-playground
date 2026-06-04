@@ -1,0 +1,10 @@
+plugin_id,scenario_id,benchmark_id,seed,execution_mode,started_at,success,timeout,error_code,time_to_goal_s,distance_traveled_m,final_position_error_m,final_yaw_error_rad,mean_cmd_speed_mps,max_cmd_speed_mps,cmd_vel_smoothness,recovery_count
+builtin_navfn_rpp,static/empty_room_goal,static_basic,0,metadata,2026-05-22T18:47:40.746196+00:00,True,False,,7.454,2.236,0.05,0.05,0.3,0.3,0.409,0
+builtin_navfn_rpp,static/empty_room_goal,static_basic,1,metadata,2026-05-22T18:47:40.746382+00:00,True,False,,7.454,2.236,0.05,0.05,0.3,0.3,0.416,0
+builtin_navfn_rpp,static/empty_room_goal,static_basic,2,metadata,2026-05-22T18:47:40.746530+00:00,True,False,,7.454,2.236,0.05,0.05,0.3,0.3,0.396,0
+builtin_navfn_rpp,static/maze_small_goal,static_basic,0,metadata,2026-05-22T18:47:40.749254+00:00,True,False,,14.907,4.472,0.05,0.05,0.3,0.3,0.453,0
+builtin_navfn_rpp,static/maze_small_goal,static_basic,1,metadata,2026-05-22T18:47:40.749408+00:00,True,False,,14.907,4.472,0.05,0.05,0.3,0.3,0.461,0
+builtin_navfn_rpp,static/maze_small_goal,static_basic,2,metadata,2026-05-22T18:47:40.749551+00:00,True,False,,14.907,4.472,0.05,0.05,0.3,0.3,0.44,0
+builtin_navfn_rpp,static/narrow_corridor_goal,static_basic,0,metadata,2026-05-22T18:47:40.752357+00:00,True,False,,16.667,5.0,0.05,0.05,0.3,0.3,0.464,0
+builtin_navfn_rpp,static/narrow_corridor_goal,static_basic,1,metadata,2026-05-22T18:47:40.752515+00:00,True,False,,16.667,5.0,0.05,0.05,0.3,0.3,0.472,0
+builtin_navfn_rpp,static/narrow_corridor_goal,static_basic,2,metadata,2026-05-22T18:47:40.752662+00:00,True,False,,16.667,5.0,0.05,0.05,0.3,0.3,0.451,0

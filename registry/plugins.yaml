@@ -1,0 +1,94 @@
+schema_version: 1
+
+plugins:
+  - id: builtin_navfn_rpp
+    kind: baseline_stack
+    status: builtin_baseline
+    ros_package: nav2_bringup
+    manifest: null
+    nav2:
+      planner_plugin: nav2_navfn_planner::NavfnPlanner
+      controller_plugin: nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+      params_overlay: src/nav2_playground_bringup/params/plugins/builtin_navfn_rpp.yaml
+    benchmarks:
+      smoke:
+        - smoke
+      recommended:
+        - static_basic
+        - planner_basic
+
+  - id: builtin_smac2d_rpp
+    kind: baseline_stack
+    status: builtin_baseline
+    ros_package: nav2_bringup
+    manifest: null
+    nav2:
+      planner_plugin: nav2_smac_planner::SmacPlanner2D
+      controller_plugin: nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+      params_overlay: src/nav2_playground_bringup/params/plugins/builtin_smac2d_rpp.yaml
+    benchmarks:
+      smoke:
+        - smoke
+      recommended:
+        - planner_basic
+
+  - id: builtin_theta_star_dwb
+    kind: baseline_stack
+    status: builtin_baseline
+    ros_package: nav2_bringup
+    manifest: null
+    nav2:
+      planner_plugin: nav2_theta_star_planner::ThetaStarPlanner
+      controller_plugin: dwb_core::DWBLocalPlanner
+      params_overlay: src/nav2_playground_bringup/params/plugins/builtin_theta_star_dwb.yaml
+    benchmarks:
+      smoke:
+        - smoke
+      recommended:
+        - planner_basic
+
+  - id: builtin_smac2d_mppi
+    kind: baseline_stack
+    status: builtin_baseline
+    ros_package: nav2_bringup
+    manifest: null
+    nav2:
+      planner_plugin: nav2_smac_planner::SmacPlanner2D
+      controller_plugin: nav2_mppi_controller::MPPIController
+      params_overlay: src/nav2_playground_bringup/params/plugins/builtin_smac2d_mppi.yaml
+    benchmarks:
+      smoke:
+        - smoke
+      recommended:
+        - controller_basic
+
+  - id: pg_straightline_planner
+    kind: planner
+    status: educational_prototype
+    ros_package: nav2_pg_straightline_planner
+    manifest: src/plugins/planners/nav2_pg_straightline_planner/manifest.yaml
+    nav2:
+      base_class: nav2_core::GlobalPlanner
+      plugin_class: nav2_pg_straightline_planner::StraightLinePlanner
+      params_overlay: src/plugins/planners/nav2_pg_straightline_planner/config/default.yaml
+    benchmarks:
+      smoke:
+        - smoke
+      recommended:
+        - planner_basic
+
+  - id: pg_pure_pursuit_controller
+    kind: controller
+    status: educational_prototype
+    ros_package: nav2_pg_pure_pursuit_controller
+    manifest: src/plugins/controllers/nav2_pg_pure_pursuit_controller/manifest.yaml
+    nav2:
+      base_class: nav2_core::Controller
+      plugin_class: nav2_pg_pure_pursuit_controller::PurePursuitController
+      params_overlay: src/plugins/controllers/nav2_pg_pure_pursuit_controller/config/default.yaml
+    benchmarks:
+      smoke:
+        - smoke
+      recommended:
+        - controller_basic
+

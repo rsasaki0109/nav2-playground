@@ -1,0 +1,610 @@
+{
+  "artifacts": {
+    "report_html": "report.html",
+    "report_md": "report.md",
+    "run_md": "run.md",
+    "summary_csv": "summary.csv"
+  },
+  "benchmark": {
+    "execution_mode": "metadata",
+    "id": "planner_basic",
+    "run_count": 18
+  },
+  "runs": [
+    {
+      "artifacts": {
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.409,
+        "distance_traveled_m": 2.236,
+        "final_position_error_m": 0.05,
+        "final_yaw_error_rad": 0.05,
+        "max_cmd_speed_mps": 0.3,
+        "mean_cmd_speed_mps": 0.3,
+        "recovery_count": 0,
+        "time_to_goal_s": 7.454
+      },
+      "outcome": {
+        "error_code": null,
+        "success": true,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "planner_basic",
+        "execution_mode": "metadata",
+        "plugin_id": "builtin_navfn_rpp",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/empty_room_goal",
+        "seed": 0,
+        "started_at": "2026-05-22T18:44:03.244729+00:00"
+      },
+      "schema_version": 1
+    },
+    {
+      "artifacts": {
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.416,
+        "distance_traveled_m": 2.236,
+        "final_position_error_m": 0.05,
+        "final_yaw_error_rad": 0.05,
+        "max_cmd_speed_mps": 0.3,
+        "mean_cmd_speed_mps": 0.3,
+        "recovery_count": 0,
+        "time_to_goal_s": 7.454
+      },
+      "outcome": {
+        "error_code": null,
+        "success": true,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "planner_basic",
+        "execution_mode": "metadata",
+        "plugin_id": "builtin_navfn_rpp",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/empty_room_goal",
+        "seed": 1,
+        "started_at": "2026-05-22T18:44:03.244915+00:00"
+      },
+      "schema_version": 1
+    },
+    {
+      "artifacts": {
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.396,
+        "distance_traveled_m": 2.236,
+        "final_position_error_m": 0.05,
+        "final_yaw_error_rad": 0.05,
+        "max_cmd_speed_mps": 0.3,
+        "mean_cmd_speed_mps": 0.3,
+        "recovery_count": 0,
+        "time_to_goal_s": 7.454
+      },
+      "outcome": {
+        "error_code": null,
+        "success": true,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "planner_basic",
+        "execution_mode": "metadata",
+        "plugin_id": "builtin_navfn_rpp",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/empty_room_goal",
+        "seed": 2,
+        "started_at": "2026-05-22T18:44:03.245057+00:00"
+      },
+      "schema_version": 1
+    },
+    {
+      "artifacts": {
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.453,
+        "distance_traveled_m": 4.472,
+        "final_position_error_m": 0.05,
+        "final_yaw_error_rad": 0.05,
+        "max_cmd_speed_mps": 0.3,
+        "mean_cmd_speed_mps": 0.3,
+        "recovery_count": 0,
+        "time_to_goal_s": 14.907
+      },
+      "outcome": {
+        "error_code": null,
+        "success": true,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "planner_basic",
+        "execution_mode": "metadata",
+        "plugin_id": "builtin_navfn_rpp",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/maze_small_goal",
+        "seed": 0,
+        "started_at": "2026-05-22T18:44:03.247795+00:00"
+      },
+      "schema_version": 1
+    },
+    {
+      "artifacts": {
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.461,
+        "distance_traveled_m": 4.472,
+        "final_position_error_m": 0.05,
+        "final_yaw_error_rad": 0.05,
+        "max_cmd_speed_mps": 0.3,
+        "mean_cmd_speed_mps": 0.3,
+        "recovery_count": 0,
+        "time_to_goal_s": 14.907
+      },
+      "outcome": {
+        "error_code": null,
+        "success": true,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "planner_basic",
+        "execution_mode": "metadata",
+        "plugin_id": "builtin_navfn_rpp",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/maze_small_goal",
+        "seed": 1,
+        "started_at": "2026-05-22T18:44:03.247945+00:00"
+      },
+      "schema_version": 1
+    },
+    {
+      "artifacts": {
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.44,
+        "distance_traveled_m": 4.472,
+        "final_position_error_m": 0.05,
+        "final_yaw_error_rad": 0.05,
+        "max_cmd_speed_mps": 0.3,
+        "mean_cmd_speed_mps": 0.3,
+        "recovery_count": 0,
+        "time_to_goal_s": 14.907
+      },
+      "outcome": {
+        "error_code": null,
+        "success": true,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "planner_basic",
+        "execution_mode": "metadata",
+        "plugin_id": "builtin_navfn_rpp",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/maze_small_goal",
+        "seed": 2,
+        "started_at": "2026-05-22T18:44:03.248087+00:00"
+      },
+      "schema_version": 1
+    },
+    {
+      "artifacts": {
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.423,
+        "distance_traveled_m": 2.236,
+        "final_position_error_m": 0.05,
+        "final_yaw_error_rad": 0.05,
+        "max_cmd_speed_mps": 0.3,
+        "mean_cmd_speed_mps": 0.3,
+        "recovery_count": 0,
+        "time_to_goal_s": 7.454
+      },
+      "outcome": {
+        "error_code": null,
+        "success": true,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "planner_basic",
+        "execution_mode": "metadata",
+        "plugin_id": "builtin_smac2d_rpp",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/empty_room_goal",
+        "seed": 0,
+        "started_at": "2026-05-22T18:44:03.251435+00:00"
+      },
+      "schema_version": 1
+    },
+    {
+      "artifacts": {
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.419,
+        "distance_traveled_m": 2.236,
+        "final_position_error_m": 0.05,
+        "final_yaw_error_rad": 0.05,
+        "max_cmd_speed_mps": 0.3,
+        "mean_cmd_speed_mps": 0.3,
+        "recovery_count": 0,
+        "time_to_goal_s": 7.454
+      },
+      "outcome": {
+        "error_code": null,
+        "success": true,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "planner_basic",
+        "execution_mode": "metadata",
+        "plugin_id": "builtin_smac2d_rpp",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/empty_room_goal",
+        "seed": 1,
+        "started_at": "2026-05-22T18:44:03.251592+00:00"
+      },
+      "schema_version": 1
+    },
+    {
+      "artifacts": {
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.411,
+        "distance_traveled_m": 2.236,
+        "final_position_error_m": 0.05,
+        "final_yaw_error_rad": 0.05,
+        "max_cmd_speed_mps": 0.3,
+        "mean_cmd_speed_mps": 0.3,
+        "recovery_count": 0,
+        "time_to_goal_s": 7.454
+      },
+      "outcome": {
+        "error_code": null,
+        "success": true,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "planner_basic",
+        "execution_mode": "metadata",
+        "plugin_id": "builtin_smac2d_rpp",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/empty_room_goal",
+        "seed": 2,
+        "started_at": "2026-05-22T18:44:03.251736+00:00"
+      },
+      "schema_version": 1
+    },
+    {
+      "artifacts": {
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.467,
+        "distance_traveled_m": 4.472,
+        "final_position_error_m": 0.05,
+        "final_yaw_error_rad": 0.05,
+        "max_cmd_speed_mps": 0.3,
+        "mean_cmd_speed_mps": 0.3,
+        "recovery_count": 0,
+        "time_to_goal_s": 14.907
+      },
+      "outcome": {
+        "error_code": null,
+        "success": true,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "planner_basic",
+        "execution_mode": "metadata",
+        "plugin_id": "builtin_smac2d_rpp",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/maze_small_goal",
+        "seed": 0,
+        "started_at": "2026-05-22T18:44:03.254521+00:00"
+      },
+      "schema_version": 1
+    },
+    {
+      "artifacts": {
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.464,
+        "distance_traveled_m": 4.472,
+        "final_position_error_m": 0.05,
+        "final_yaw_error_rad": 0.05,
+        "max_cmd_speed_mps": 0.3,
+        "mean_cmd_speed_mps": 0.3,
+        "recovery_count": 0,
+        "time_to_goal_s": 14.907
+      },
+      "outcome": {
+        "error_code": null,
+        "success": true,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "planner_basic",
+        "execution_mode": "metadata",
+        "plugin_id": "builtin_smac2d_rpp",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/maze_small_goal",
+        "seed": 1,
+        "started_at": "2026-05-22T18:44:03.254672+00:00"
+      },
+      "schema_version": 1
+    },
+    {
+      "artifacts": {
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.456,
+        "distance_traveled_m": 4.472,
+        "final_position_error_m": 0.05,
+        "final_yaw_error_rad": 0.05,
+        "max_cmd_speed_mps": 0.3,
+        "mean_cmd_speed_mps": 0.3,
+        "recovery_count": 0,
+        "time_to_goal_s": 14.907
+      },
+      "outcome": {
+        "error_code": null,
+        "success": true,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "planner_basic",
+        "execution_mode": "metadata",
+        "plugin_id": "builtin_smac2d_rpp",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/maze_small_goal",
+        "seed": 2,
+        "started_at": "2026-05-22T18:44:03.254813+00:00"
+      },
+      "schema_version": 1
+    },
+    {
+      "artifacts": {
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.396,
+        "distance_traveled_m": 2.236,
+        "final_position_error_m": 0.05,
+        "final_yaw_error_rad": 0.05,
+        "max_cmd_speed_mps": 0.3,
+        "mean_cmd_speed_mps": 0.3,
+        "recovery_count": 0,
+        "time_to_goal_s": 7.454
+      },
+      "outcome": {
+        "error_code": null,
+        "success": true,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "planner_basic",
+        "execution_mode": "metadata",
+        "plugin_id": "pg_straightline_planner",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/empty_room_goal",
+        "seed": 0,
+        "started_at": "2026-05-22T18:44:03.257439+00:00"
+      },
+      "schema_version": 1
+    },
+    {
+      "artifacts": {
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.412,
+        "distance_traveled_m": 2.236,
+        "final_position_error_m": 0.05,
+        "final_yaw_error_rad": 0.05,
+        "max_cmd_speed_mps": 0.3,
+        "mean_cmd_speed_mps": 0.3,
+        "recovery_count": 0,
+        "time_to_goal_s": 7.454
+      },
+      "outcome": {
+        "error_code": null,
+        "success": true,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "planner_basic",
+        "execution_mode": "metadata",
+        "plugin_id": "pg_straightline_planner",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/empty_room_goal",
+        "seed": 1,
+        "started_at": "2026-05-22T18:44:03.257591+00:00"
+      },
+      "schema_version": 1
+    },
+    {
+      "artifacts": {
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.414,
+        "distance_traveled_m": 2.236,
+        "final_position_error_m": 0.05,
+        "final_yaw_error_rad": 0.05,
+        "max_cmd_speed_mps": 0.3,
+        "mean_cmd_speed_mps": 0.3,
+        "recovery_count": 0,
+        "time_to_goal_s": 7.454
+      },
+      "outcome": {
+        "error_code": null,
+        "success": true,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "planner_basic",
+        "execution_mode": "metadata",
+        "plugin_id": "pg_straightline_planner",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/empty_room_goal",
+        "seed": 2,
+        "started_at": "2026-05-22T18:44:03.257733+00:00"
+      },
+      "schema_version": 1
+    },
+    {
+      "artifacts": {
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.44,
+        "distance_traveled_m": 4.472,
+        "final_position_error_m": 4.472,
+        "final_yaw_error_rad": 3.141592653589793,
+        "max_cmd_speed_mps": 0.3,
+        "mean_cmd_speed_mps": 0.3,
+        "recovery_count": 0,
+        "time_to_goal_s": 14.907
+      },
+      "outcome": {
+        "error_code": "metadata_expected_failure",
+        "success": false,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "planner_basic",
+        "execution_mode": "metadata",
+        "plugin_id": "pg_straightline_planner",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/maze_small_goal",
+        "seed": 0,
+        "started_at": "2026-05-22T18:44:03.260375+00:00"
+      },
+      "schema_version": 1
+    },
+    {
+      "artifacts": {
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.456,
+        "distance_traveled_m": 4.472,
+        "final_position_error_m": 4.472,
+        "final_yaw_error_rad": 3.141592653589793,
+        "max_cmd_speed_mps": 0.3,
+        "mean_cmd_speed_mps": 0.3,
+        "recovery_count": 0,
+        "time_to_goal_s": 14.907
+      },
+      "outcome": {
+        "error_code": "metadata_expected_failure",
+        "success": false,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "planner_basic",
+        "execution_mode": "metadata",
+        "plugin_id": "pg_straightline_planner",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/maze_small_goal",
+        "seed": 1,
+        "started_at": "2026-05-22T18:44:03.260528+00:00"
+      },
+      "schema_version": 1
+    },
+    {
+      "artifacts": {
+        "report_html": "report.html",
+        "report_md": "report.md",
+        "run_md": "run.md",
+        "summary_csv": "summary.csv"
+      },
+      "metrics": {
+        "cmd_vel_smoothness": 0.459,
+        "distance_traveled_m": 4.472,
+        "final_position_error_m": 4.472,
+        "final_yaw_error_rad": 3.141592653589793,
+        "max_cmd_speed_mps": 0.3,
+        "mean_cmd_speed_mps": 0.3,
+        "recovery_count": 0,
+        "time_to_goal_s": 14.907
+      },
+      "outcome": {
+        "error_code": "metadata_expected_failure",
+        "success": false,
+        "timeout": false
+      },
+      "run": {
+        "benchmark_id": "planner_basic",
+        "execution_mode": "metadata",
+        "plugin_id": "pg_straightline_planner",
+        "ros_distro": "jazzy",
+        "scenario_id": "static/maze_small_goal",
+        "seed": 2,
+        "started_at": "2026-05-22T18:44:03.260670+00:00"
+      },
+      "schema_version": 1
+    }
+  ],
+  "schema_version": 1
+}

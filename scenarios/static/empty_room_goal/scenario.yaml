@@ -1,0 +1,48 @@
+schema_version: 1
+
+id: static/empty_room_goal
+description: "Empty static room, single NavigateToPose goal."
+
+sim:
+  backend: loopback
+  launch_package: nav2_playground_bringup
+  launch_file: loopback_nav2.launch.py
+
+map:
+  package: nav2_playground_bringup
+  path: maps/empty_room/map.yaml
+
+robot:
+  model: turtlebot3_waffle
+  footprint: circle
+  radius_m: 0.22
+
+task:
+  type: navigate_to_pose
+  start:
+    x: 0.0
+    y: 0.0
+    yaw: 0.0
+  goals:
+    - x: 2.0
+      y: 1.0
+      yaw: 0.0
+
+runtime:
+  timeout_s: 60
+  seed: 0
+  use_sim_time: true
+
+metrics:
+  required:
+    - success
+    - time_to_goal_s
+    - distance_traveled_m
+    - final_position_error_m
+    - final_yaw_error_rad
+    - mean_cmd_speed_mps
+    - max_cmd_speed_mps
+    - cmd_vel_smoothness
+    - timeout
+    - recovery_count
+

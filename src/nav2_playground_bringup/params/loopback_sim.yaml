@@ -1,0 +1,7 @@
+loopback_simulator:
+  ros__parameters:
+    update_duration: 0.02
+    base_frame_id: base_link
+    odom_frame_id: odom
+    map_frame_id: map
+    scan_frame_id: base_scan

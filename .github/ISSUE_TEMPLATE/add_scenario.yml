@@ -1,0 +1,23 @@
+name: Add scenario
+description: Add a benchmark scenario.
+title: "[scenario] "
+labels: ["scenario"]
+body:
+  - type: input
+    id: scenario_id
+    attributes:
+      label: Scenario ID
+      placeholder: static/narrow_doorway_goal
+  - type: dropdown
+    id: backend
+    attributes:
+      label: Simulator backend
+      options:
+        - loopback
+        - gazebo
+  - type: textarea
+    id: task
+    attributes:
+      label: Task description
+      description: Start pose, goal poses, map, timeout, required metrics.
+

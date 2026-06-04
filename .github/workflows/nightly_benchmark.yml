@@ -1,0 +1,22 @@
+name: nightly_benchmark
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install PyYAML
+      - run: make bench BENCHMARK=planner_basic PLUGIN=builtin_navfn_rpp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nightly-results
+          path: results/latest
+

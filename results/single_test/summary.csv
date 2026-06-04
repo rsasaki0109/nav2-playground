@@ -1,0 +1,2 @@
+plugin_id,scenario_id,benchmark_id,seed,execution_mode,started_at,success,timeout,error_code,time_to_goal_s,distance_traveled_m,final_position_error_m,final_yaw_error_rad,mean_cmd_speed_mps,max_cmd_speed_mps,cmd_vel_smoothness,recovery_count
+builtin_navfn_rpp,static/empty_room_goal,single_test,0,ros,2026-05-23T07:03:23.809579+00:00,True,False,,13.581,3.583,0.239,0.351,0.274,0.3,0.0019,0

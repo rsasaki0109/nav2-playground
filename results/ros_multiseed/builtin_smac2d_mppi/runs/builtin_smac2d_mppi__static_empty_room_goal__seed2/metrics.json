@@ -1,0 +1,37 @@
+{
+  "artifacts": {
+    "cmd_vel_csv": "cmd_vel.csv",
+    "launch_log": "launch.log",
+    "params_file": "nav2_params.generated.yaml",
+    "report_html": "report.html",
+    "report_md": "report.md",
+    "run_md": "run.md",
+    "summary_csv": "summary.csv",
+    "trajectory_csv": "trajectory.csv"
+  },
+  "metrics": {
+    "cmd_vel_smoothness": 0.0041,
+    "distance_traveled_m": 4.868,
+    "final_position_error_m": 0.387,
+    "final_yaw_error_rad": 0.262,
+    "max_cmd_speed_mps": 0.5,
+    "mean_cmd_speed_mps": 0.394,
+    "recovery_count": 0,
+    "time_to_goal_s": 12.983
+  },
+  "outcome": {
+    "error_code": null,
+    "success": true,
+    "timeout": false
+  },
+  "run": {
+    "benchmark_id": "smoke_ros_multiseed",
+    "execution_mode": "ros",
+    "plugin_id": "builtin_smac2d_mppi",
+    "ros_distro": "jazzy",
+    "scenario_id": "static/empty_room_goal",
+    "seed": 2,
+    "started_at": "2026-05-23T07:09:16.573272+00:00"
+  },
+  "schema_version": 1
+}

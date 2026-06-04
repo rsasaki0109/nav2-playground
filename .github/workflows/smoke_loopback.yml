@@ -1,0 +1,212 @@
+name: smoke_loopback
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python tooling
+        run: python -m pip install PyYAML
+      - name: Metadata smoke benchmark
+        run: make smoke
+      - name: Verify required artifacts exist
+        run: |
+          for f in metrics.json summary.csv report.html report.md run.md; do
+            if [ ! -s "results/latest/$f" ]; then
+              echo "missing or empty: results/latest/$f"
+              exit 1
+            fi
+          done
+      - name: Regenerate baselines and leaderboard
+        run: |
+          make baselines
+          make leaderboard
+          for f in leaderboard.md leaderboard.html; do
+            if [ ! -s "results/leaderboard/$f" ]; then
+              echo "missing or empty: results/leaderboard/$f"
+              exit 1
+            fi
+          done
+      - name: Build main-branch baselines (PR only)
+        if: github.event_name == 'pull_request' && github.base_ref == 'main'
+        run: |
+          set -e
+          git fetch --no-tags --depth=1 origin main
+          rm -rf /tmp/nav2pg-main
+          git worktree add --detach /tmp/nav2pg-main origin/main
+          pushd /tmp/nav2pg-main
+          make baselines
+          popd
+          echo "DIFF_BASELINE=/tmp/nav2pg-main/results/baselines" >> "$GITHUB_ENV"
+          echo "DIFF_LABEL=main vs PR" >> "$GITHUB_ENV"
+      - name: Diff candidate against baselines
+        run: |
+          : "${DIFF_BASELINE:=results/baselines}"
+          : "${DIFF_LABEL:=in-tree baseline vs candidate}"
+          make diff \
+            DIFF_BASELINE="${DIFF_BASELINE}" \
+            DIFF_CANDIDATE=results/latest \
+            DIFF_OUTPUT=results/diff
+          echo "DIFF_LABEL=${DIFF_LABEL}" >> "$GITHUB_ENV"
+          for f in diff.md diff.html; do
+            if [ ! -s "results/diff/$f" ]; then
+              echo "missing or empty: results/diff/$f"
+              exit 1
+            fi
+          done
+      - name: Post diff as PR comment
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        env:
+          DIFF_LABEL: ${{ env.DIFF_LABEL }}
+        with:
+          script: |
+            const fs = require('fs');
+            const label = process.env.DIFF_LABEL || 'baseline vs candidate';
+            const body =
+              '<!-- nav2pg-diff-marker -->\n' +
+              `## nav2-playground metadata diff (${label})\n\n` +
+              '_Updated by `smoke_loopback.yml` on every commit._\n\n' +
+              fs.readFileSync('results/diff/diff.md', 'utf8');
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(
+              github.rest.issues.listComments,
+              { owner, repo, issue_number },
+            );
+            const existing = comments.find(c =>
+              c.user && c.user.type === 'Bot' &&
+              c.body && c.body.includes('<!-- nav2pg-diff-marker -->'),
+            );
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smoke-results
+          path: results/latest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: leaderboard
+          path: results/leaderboard
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diff
+          path: results/diff
+
+  smoke-ros:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ros-tooling/setup-ros@v0.7
+        with:
+          required-ros-distributions: jazzy
+      - name: Install loopback simulator and Nav2 commander
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            ros-jazzy-nav2-loopback-sim \
+            ros-jazzy-nav2-simple-commander \
+            ros-jazzy-nav2-bringup
+      - uses: ros-tooling/action-ros-ci@v0.4
+        id: ros-ci
+        with:
+          package-name: >-
+            nav2_playground_bringup
+            nav2_playground_eval
+            nav2_playground_viz
+            nav2_pg_straightline_planner
+            nav2_pg_pure_pursuit_controller
+          target-ros2-distro: jazzy
+      - name: Run smoke-ros (builtin_navfn_rpp on static/empty_room_goal)
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source "${{ steps.ros-ci.outputs.ros-workspace-directory-name }}/install/setup.bash"
+          export ROS_DOMAIN_ID=79
+          make smoke-ros
+      - name: Verify ROS smoke artifacts
+        run: |
+          set -e
+          for f in metrics.json summary.csv report.html report.md run.md; do
+            if [ ! -s "results/latest/$f" ]; then
+              echo "missing or empty: results/latest/$f"
+              exit 1
+            fi
+          done
+          python - <<'PY'
+          import json, sys
+          data = json.loads(open("results/latest/metrics.json").read())
+          rows = data.get("runs", [data])
+          assert rows, "metrics.json has no runs"
+          row = rows[0]
+          assert row["run"]["execution_mode"] == "ros", row["run"]
+          assert row["outcome"]["success"] is True, row["outcome"]
+          PY
+      - name: Check for residual ROS processes
+        run: |
+          if pgrep -af 'nav2_playground_bringup|loopback_simulator|nav2_container'; then
+            echo "ERROR: residual repo-owned processes after smoke-ros"
+            exit 1
+          fi
+      - name: Diff ROS candidate against baselines
+        run: |
+          make diff DIFF_CANDIDATE=results/latest DIFF_OUTPUT=results/diff_ros
+          for f in diff.md diff.html; do
+            if [ ! -s "results/diff_ros/$f" ]; then
+              echo "missing or empty: results/diff_ros/$f"
+              exit 1
+            fi
+          done
+      - name: Post ROS diff as PR comment
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body =
+              '<!-- nav2pg-diff-ros-marker -->\n' +
+              '## nav2-playground ROS smoke diff\n\n' +
+              '_Updated by `smoke_loopback.yml` (smoke-ros job) on every commit._\n\n' +
+              fs.readFileSync('results/diff_ros/diff.md', 'utf8');
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(
+              github.rest.issues.listComments,
+              { owner, repo, issue_number },
+            );
+            const existing = comments.find(c =>
+              c.user && c.user.type === 'Bot' &&
+              c.body && c.body.includes('<!-- nav2pg-diff-ros-marker -->'),
+            );
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-ros-results
+          path: results/latest
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-ros-diff
+          path: results/diff_ros

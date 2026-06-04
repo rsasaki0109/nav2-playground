@@ -1,0 +1,16 @@
+---
+description: nav2-playground repository rules
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+Use `AGENTS.md` as the source of truth.
+
+- Do not create a new navigation framework.
+- Prefer Nav2 plugin interfaces and params overlays.
+- Every plugin needs `manifest.yaml`, `README.md`, and `config/default.yaml`.
+- Every benchmark needs an exact run command.
+- Do not commit large model weights.
+- Update `docs/metric_definitions.md` when metrics change.
+

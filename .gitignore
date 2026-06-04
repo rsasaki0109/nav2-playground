@@ -1,0 +1,9 @@
+build/
+install/
+log/
+results/latest/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.local/

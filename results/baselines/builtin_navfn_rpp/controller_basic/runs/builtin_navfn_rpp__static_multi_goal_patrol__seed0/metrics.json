@@ -1,0 +1,33 @@
+{
+  "artifacts": {
+    "report_html": "report.html",
+    "report_md": "report.md",
+    "run_md": "run.md",
+    "summary_csv": "summary.csv"
+  },
+  "metrics": {
+    "cmd_vel_smoothness": 0.444,
+    "distance_traveled_m": 4.0,
+    "final_position_error_m": 0.05,
+    "final_yaw_error_rad": 0.05,
+    "max_cmd_speed_mps": 0.3,
+    "mean_cmd_speed_mps": 0.3,
+    "recovery_count": 0,
+    "time_to_goal_s": 13.333
+  },
+  "outcome": {
+    "error_code": null,
+    "success": true,
+    "timeout": false
+  },
+  "run": {
+    "benchmark_id": "controller_basic",
+    "execution_mode": "metadata",
+    "plugin_id": "builtin_navfn_rpp",
+    "ros_distro": "jazzy",
+    "scenario_id": "static/multi_goal_patrol",
+    "seed": 0,
+    "started_at": "2026-05-22T18:47:40.892185+00:00"
+  },
+  "schema_version": 1
+}

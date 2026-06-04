@@ -1,0 +1,34 @@
+schema_version: 1
+
+id: nightly_gazebo
+description: "Optional nightly benchmark for richer Gazebo scenarios."
+command: "make bench BENCHMARK=nightly_gazebo PLUGIN=builtin_navfn_rpp"
+
+plugins:
+  include:
+    - builtin_navfn_rpp
+    - builtin_smac2d_mppi
+
+scenarios:
+  include:
+    - dynamic/blocked_corridor_gazebo
+
+seeds:
+  - 0
+
+execution:
+  simulator: gazebo
+  timeout_s: 180
+  repetitions: 1
+
+outputs:
+  write_rosbag: true
+  write_report_html: true
+  write_summary_csv: true
+
+gates:
+  ci:
+    require_no_crash: true
+    require_metrics_schema_valid: true
+    require_success_for: []
+

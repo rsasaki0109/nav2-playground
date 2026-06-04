@@ -1,0 +1,39 @@
+schema_version: 1
+
+id: controller_basic
+description: "Controller comparison focused on smoothness and final error."
+command: "make bench BENCHMARK=controller_basic PLUGIN=builtin_smac2d_mppi"
+
+plugins:
+  include:
+    - builtin_navfn_rpp
+    - builtin_smac2d_mppi
+    - pg_pure_pursuit_controller
+
+scenarios:
+  include:
+    - static/narrow_corridor_goal
+    - static/multi_goal_patrol
+
+seeds:
+  - 0
+  - 1
+  - 2
+
+execution:
+  simulator: loopback
+  timeout_s: 120
+  repetitions: 1
+
+outputs:
+  write_rosbag: false
+  write_report_html: true
+  write_summary_csv: true
+
+gates:
+  ci:
+    require_no_crash: true
+    require_metrics_schema_valid: true
+    require_success_for:
+      - builtin_navfn_rpp
+

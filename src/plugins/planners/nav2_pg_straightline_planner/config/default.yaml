@@ -1,0 +1,7 @@
+planner_server:
+  ros__parameters:
+    planner_plugins: ["GridBased"]
+    GridBased:
+      plugin: "nav2_pg_straightline_planner::StraightLinePlanner"
+      interpolation_resolution: 0.05
+

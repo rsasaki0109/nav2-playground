@@ -1,0 +1,29 @@
+name: lint
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  metadata:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python tooling
+        run: python -m pip install PyYAML pytest ruff yamllint
+      - name: Metadata validation
+        run: PYTHONPATH=src/nav2_playground_eval python -m nav2_playground_eval.cli validate
+      - name: Ruff lint
+        run: ruff check src/nav2_playground_eval src/nav2_playground_viz tools/scripts
+      - name: YAML lint (registry + benchmarks + scenarios)
+        run: |
+          yamllint -d "{extends: relaxed, rules: {line-length: {max: 160}}}" \
+            registry benchmarks scenarios
+      - name: Python unit tests
+        run: PYTHONPATH=src/nav2_playground_eval:src/nav2_playground_viz pytest -q src/nav2_playground_eval/test
+      - name: Plugin discovery (install/ share fallback)
+        run: python tools/scripts/check_plugin_discovery.py --repo-root .

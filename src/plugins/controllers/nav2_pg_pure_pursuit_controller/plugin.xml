@@ -1,0 +1,11 @@
+<library path="nav2_pg_pure_pursuit_controller">
+  <class
+    name="nav2_pg_pure_pursuit_controller::PurePursuitController"
+    type="nav2_pg_pure_pursuit_controller::PurePursuitController"
+    base_class_type="nav2_core::Controller">
+    <description>
+      Educational Controller that follows the current path using a simple pure-pursuit rule.
+    </description>
+  </class>
+</library>
+

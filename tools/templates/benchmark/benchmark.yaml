@@ -1,0 +1,34 @@
+schema_version: 1
+
+id: <benchmark_id>
+description: "<short description>"
+command: "make bench BENCHMARK=<benchmark_id> PLUGIN=<plugin_id>"
+
+plugins:
+  include:
+    - builtin_navfn_rpp
+
+scenarios:
+  include:
+    - static/empty_room_goal
+
+seeds:
+  - 0
+
+execution:
+  simulator: loopback
+  timeout_s: 90
+  repetitions: 1
+
+outputs:
+  write_rosbag: false
+  write_report_html: true
+  write_summary_csv: true
+
+gates:
+  ci:
+    require_no_crash: true
+    require_metrics_schema_valid: true
+    require_success_for:
+      - builtin_navfn_rpp
+

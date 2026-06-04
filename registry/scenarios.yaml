@@ -1,0 +1,19 @@
+schema_version: 1
+
+scenarios:
+  - id: static/empty_room_goal
+    path: scenarios/static/empty_room_goal/scenario.yaml
+    backend: loopback
+  - id: static/maze_small_goal
+    path: scenarios/static/maze_small_goal/scenario.yaml
+    backend: loopback
+  - id: static/narrow_corridor_goal
+    path: scenarios/static/narrow_corridor_goal/scenario.yaml
+    backend: loopback
+  - id: static/multi_goal_patrol
+    path: scenarios/static/multi_goal_patrol/scenario.yaml
+    backend: loopback
+  - id: dynamic/blocked_corridor_gazebo
+    path: scenarios/dynamic/blocked_corridor_gazebo/scenario.yaml
+    backend: gazebo
+

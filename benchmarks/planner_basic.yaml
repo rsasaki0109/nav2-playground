@@ -1,0 +1,39 @@
+schema_version: 1
+
+id: planner_basic
+description: "Basic static-map planner comparison."
+command: "make bench BENCHMARK=planner_basic PLUGIN=builtin_navfn_rpp"
+
+plugins:
+  include:
+    - builtin_navfn_rpp
+    - builtin_smac2d_rpp
+    - pg_straightline_planner
+
+scenarios:
+  include:
+    - static/empty_room_goal
+    - static/maze_small_goal
+
+seeds:
+  - 0
+  - 1
+  - 2
+
+execution:
+  simulator: loopback
+  timeout_s: 90
+  repetitions: 1
+
+outputs:
+  write_rosbag: false
+  write_report_html: true
+  write_summary_csv: true
+
+gates:
+  ci:
+    require_no_crash: true
+    require_metrics_schema_valid: true
+    require_success_for:
+      - builtin_navfn_rpp
+

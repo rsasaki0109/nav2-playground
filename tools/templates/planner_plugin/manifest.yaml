@@ -1,0 +1,37 @@
+schema_version: 1
+
+id: pg_my_planner
+kind: planner
+status: prototype
+
+ros_package: nav2_pg_my_planner
+
+nav2:
+  base_class: nav2_core::GlobalPlanner
+  plugin_class: nav2_pg_my_planner::MyPlanner
+  params_overlay: config/default.yaml
+
+paper:
+  title: null
+  url: null
+  venue: null
+  year: null
+
+maintainers:
+  - name: your-name
+    github: your-github
+
+benchmarks:
+  smoke:
+    - smoke
+  recommended:
+    - planner_basic
+
+assumptions:
+  robot_model: differential_drive
+  map_type: 2d_occupancy_grid
+  sensors:
+    - simulated_laser_scan
+
+limitations:
+  - "Prototype; document known gaps before submitting a PR."

@@ -1,0 +1,19 @@
+schema_version: 1
+
+benchmarks:
+  - id: smoke
+    path: benchmarks/smoke.yaml
+    ci_role: pr_required
+  - id: static_basic
+    path: benchmarks/static_basic.yaml
+    ci_role: pr_required
+  - id: planner_basic
+    path: benchmarks/planner_basic.yaml
+    ci_role: planner_pr_required
+  - id: controller_basic
+    path: benchmarks/controller_basic.yaml
+    ci_role: controller_pr_required
+  - id: nightly_gazebo
+    path: benchmarks/nightly_gazebo.yaml
+    ci_role: nightly_only
+

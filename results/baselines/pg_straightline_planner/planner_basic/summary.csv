@@ -1,0 +1,7 @@
+plugin_id,scenario_id,benchmark_id,seed,execution_mode,started_at,success,timeout,error_code,time_to_goal_s,distance_traveled_m,final_position_error_m,final_yaw_error_rad,mean_cmd_speed_mps,max_cmd_speed_mps,cmd_vel_smoothness,recovery_count
+pg_straightline_planner,static/empty_room_goal,planner_basic,0,metadata,2026-05-22T18:47:41.383256+00:00,True,False,,7.454,2.236,0.05,0.05,0.3,0.3,0.396,0
+pg_straightline_planner,static/empty_room_goal,planner_basic,1,metadata,2026-05-22T18:47:41.383440+00:00,True,False,,7.454,2.236,0.05,0.05,0.3,0.3,0.412,0
+pg_straightline_planner,static/empty_room_goal,planner_basic,2,metadata,2026-05-22T18:47:41.383589+00:00,True,False,,7.454,2.236,0.05,0.05,0.3,0.3,0.414,0
+pg_straightline_planner,static/maze_small_goal,planner_basic,0,metadata,2026-05-22T18:47:41.386251+00:00,False,False,metadata_expected_failure,14.907,4.472,4.472,3.141592653589793,0.3,0.3,0.44,0
+pg_straightline_planner,static/maze_small_goal,planner_basic,1,metadata,2026-05-22T18:47:41.386402+00:00,False,False,metadata_expected_failure,14.907,4.472,4.472,3.141592653589793,0.3,0.3,0.456,0
+pg_straightline_planner,static/maze_small_goal,planner_basic,2,metadata,2026-05-22T18:47:41.386542+00:00,False,False,metadata_expected_failure,14.907,4.472,4.472,3.141592653589793,0.3,0.3,0.459,0

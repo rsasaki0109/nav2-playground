@@ -1,0 +1,30 @@
+name: Add plugin
+description: Add or prototype a Nav2-compatible plugin.
+title: "[plugin] "
+labels: ["plugin"]
+body:
+  - type: input
+    id: paper_url
+    attributes:
+      label: Paper or idea URL
+  - type: dropdown
+    id: plugin_type
+    attributes:
+      label: Expected Nav2 plugin type
+      options:
+        - planner
+        - controller
+        - costmap_layer
+        - behavior
+        - bt_node
+  - type: textarea
+    id: assumptions
+    attributes:
+      label: Assumptions
+      description: Robot model, sensors, map type, training artifacts, known limitations.
+  - type: input
+    id: benchmark
+    attributes:
+      label: Target benchmark
+      placeholder: planner_basic
+

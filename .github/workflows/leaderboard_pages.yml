@@ -1,0 +1,52 @@
+name: leaderboard_pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: leaderboard_pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python tooling
+        run: python -m pip install PyYAML matplotlib
+      - name: Regenerate baselines and leaderboard
+        run: |
+          make baselines
+          make leaderboard
+      - name: Stage site contents
+        run: |
+          mkdir -p site
+          cp results/leaderboard/leaderboard.html site/index.html
+          cp results/leaderboard/leaderboard.md site/leaderboard.md
+          if [ -d results/baselines ]; then
+            mkdir -p site/baselines
+            cp -R results/baselines/* site/baselines/ || true
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

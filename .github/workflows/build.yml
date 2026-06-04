@@ -1,0 +1,31 @@
+name: build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  colcon:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ros-tooling/setup-ros@v0.7
+        with:
+          required-ros-distributions: jazzy
+      - uses: ros-tooling/action-ros-ci@v0.4
+        id: ros-ci
+        with:
+          package-name: >-
+            nav2_playground_bringup
+            nav2_playground_eval
+            nav2_playground_viz
+            nav2_pg_straightline_planner
+            nav2_pg_pure_pursuit_controller
+          target-ros2-distro: jazzy
+      - name: Plugin discovery (pluginlib)
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source "${{ steps.ros-ci.outputs.ros-workspace-directory-name }}/install/setup.bash"
+          python -m pip install PyYAML
+          python tools/scripts/check_plugin_discovery.py --repo-root .
